@@ -5,8 +5,11 @@ import Body from "./components/Body";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import About from "./components/About";
 import Contact from "./components/contact";
+import Cart from "./components/Cart";
 import Error from "./components/Error";
 import RestaurantMenuPage from "./components/RestaurantMenuPage";
+import {Provider} from "react-redux";
+import appStore from "./utils/appStore";
 
 
 // app will have following files
@@ -46,6 +49,11 @@ const AppRouter = createBrowserRouter([
         errorElement: <Error />
     },
     {
+        path: "/cart",
+        element: <Cart/>,
+        errorElement:<Error/>
+    },
+    {
         path: "/restaurant/:id",
         element: <RestaurantMenuPage />,
         errorElement: <Error />
@@ -57,4 +65,9 @@ const AppRouter = createBrowserRouter([
 ]);
 const root = ReactDOM.createRoot(document.getElementById("root"));
 // root.render(<AppLayout />);
-root.render(<RouterProvider router={AppRouter} />);
+
+root.render(
+    <Provider store = {appStore}>
+        <RouterProvider router={AppRouter}/>
+    </Provider>
+)

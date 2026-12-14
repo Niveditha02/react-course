@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addItem } from "../utils/cartSlice";
 import { restaurantList, mockMenuData } from "../utils/mockData";
 
 const CDN_IMG_URL = "https://media-assets.swiggy.com/swiggy/image/upload/";
 
 function RestaurantMenuPage() {
+  const dispatch = useDispatch();
   const { id, resId } = useParams();
   const routeId = id || resId;
   // If no ID or dummy "1234", default to "981134" (Gochick)
@@ -50,31 +53,10 @@ function RestaurantMenuPage() {
 
   if (loading) {
     return (
-      <div style={{ maxWidth: "800px", margin: "40px auto", padding: "16px" }}>
-        <div
-          style={{
-            height: "140px",
-            backgroundColor: "#f3f4f6",
-            borderRadius: "12px",
-            marginBottom: "24px",
-          }}
-        />
-        <div
-          style={{
-            height: "80px",
-            backgroundColor: "#f3f4f6",
-            borderRadius: "8px",
-            marginBottom: "16px",
-          }}
-        />
-        <div
-          style={{
-            height: "80px",
-            backgroundColor: "#f3f4f6",
-            borderRadius: "8px",
-            marginBottom: "16px",
-          }}
-        />
+      <div className="mx-auto my-10 max-w-[800px] p-4">
+        <div className="mb-6 h-[140px] rounded-xl bg-[#f3f4f6]" />
+        <div className="mb-4 h-20 rounded-lg bg-[#f3f4f6]" />
+        <div className="mb-4 h-20 rounded-lg bg-[#f3f4f6]" />
       </div>
     );
   }
@@ -89,80 +71,28 @@ function RestaurantMenuPage() {
   } = restaurantInfo || {};
 
   return (
-    <div
-      className="restaurantMenuPage"
-      style={{
-        maxWidth: "850px",
-        margin: "24px auto",
-        padding: "0 20px 60px",
-        fontFamily:
-          "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      }}
-    >
+    <div className="mx-auto my-6 max-w-[850px] px-5 pb-[60px] font-sans">
       {/* Top Navigation */}
-      <div style={{ marginBottom: "16px" }}>
+      <div className="mb-4">
         <Link
           to="/"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            color: "#e53e3e",
-            textDecoration: "none",
-            fontWeight: "600",
-            fontSize: "14px",
-          }}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#e53e3e] no-underline"
         >
           ← Back to all restaurants
         </Link>
       </div>
 
       {/* Restaurant Header Card */}
-      <div
-        style={{
-          backgroundColor: "#ffffff",
-          borderRadius: "16px",
-          padding: "24px",
-          boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-          border: "1px solid #edf2f7",
-          marginBottom: "28px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-          }}
-        >
+      <div className="mb-7 rounded-2xl border border-[#edf2f7] bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+        <div className="flex items-start justify-between">
           <div>
-            <h1
-              style={{
-                margin: "0 0 8px",
-                fontSize: "26px",
-                color: "#1a202c",
-              }}
-            >
+            <h1 className="mb-2 mt-0 text-[26px] text-[#1a202c]">
               {name}
             </h1>
-            <p
-              style={{
-                margin: "0 0 8px",
-                color: "#718096",
-                fontSize: "14px",
-              }}
-            >
+            <p className="mb-2 mt-0 text-sm text-[#718096]">
               {Array.isArray(cuisines) ? cuisines.join(", ") : cuisines}
             </p>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "16px",
-                fontSize: "14px",
-                color: "#4a5568",
-              }}
-            >
+            <div className="flex items-center gap-4 text-sm text-[#4a5568]">
               <span>⏱️ {sla?.deliveryTime || 30} mins</span>
               <span>•</span>
               <span>💰 {costForTwoMessage}</span>
@@ -170,24 +100,12 @@ function RestaurantMenuPage() {
           </div>
 
           <div
-            style={{
-              padding: "8px 12px",
-              backgroundColor: avgRating >= 4 ? "#38a169" : "#dd6b20",
-              color: "#fff",
-              borderRadius: "8px",
-              textAlign: "center",
-              fontWeight: "bold",
-              fontSize: "14px",
-            }}
+            className={`rounded-lg px-3 py-2 text-center text-sm font-bold text-white ${
+              avgRating >= 4 ? "bg-[#38a169]" : "bg-[#dd6b20]"
+            }`}
           >
             ★ {avgRating}
-            <div
-              style={{
-                fontSize: "10px",
-                fontWeight: "normal",
-                opacity: 0.9,
-              }}
-            >
+            <div className="text-[10px] font-normal opacity-90">
               {totalRatingsString}
             </div>
           </div>
@@ -196,46 +114,28 @@ function RestaurantMenuPage() {
 
       {/* Menu Filters */}
       <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "20px",
-          borderBottom: "2px solid #edf2f7",
-          paddingBottom: "12px",
-        }}
+        className="mb-5 flex items-center justify-between border-b-2 border-[#edf2f7] pb-3"
       >
-        <h2 style={{ margin: 0, fontSize: "20px", color: "#2d3748" }}>
+        <h2 className="m-0 text-xl text-[#2d3748]">
           Recommended ({displayedItems.length})
         </h2>
 
         <button
           onClick={() => setVegOnly(!vegOnly)}
-          style={{
-            padding: "6px 14px",
-            backgroundColor: vegOnly ? "#e6fffa" : "#f7fafc",
-            color: vegOnly ? "#234e52" : "#4a5568",
-            border: vegOnly ? "1.5px solid #38b2ac" : "1.5px solid #cbd5e0",
-            borderRadius: "20px",
-            fontSize: "13px",
-            fontWeight: "600",
-            cursor: "pointer",
-          }}
+          className={`cursor-pointer rounded-full border-[1.5px] px-[14px] py-1.5 text-[13px] font-semibold ${
+            vegOnly
+              ? "border-[#38b2ac] bg-[#e6fffa] text-[#234e52]"
+              : "border-[#cbd5e0] bg-[#f7fafc] text-[#4a5568]"
+          }`}
         >
           {vegOnly ? "🌱 Pure Veg Only ✓" : "🌱 Pure Veg Only"}
         </button>
       </div>
 
       {/* Items List */}
-      <div className="menu-items-container">
+      <div>
         {displayedItems.length === 0 ? (
-          <p
-            style={{
-              textAlign: "center",
-              color: "#a0aec0",
-              padding: "40px 0",
-            }}
-          >
+          <p className="py-10 text-center text-[#a0aec0]">
             No items available in this category.
           </p>
         ) : (
@@ -252,85 +152,39 @@ function RestaurantMenuPage() {
             return (
               <div
                 key={info?.id || idx}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  padding: "20px 0",
-                  borderBottom: "1px solid #edf2f7",
-                  gap: "24px",
-                }}
+                className="flex justify-between gap-6 border-b border-[#edf2f7] py-5"
               >
                 {/* Item Details */}
-                <div style={{ flex: 1 }}>
+                <div className="flex-1">
                   {/* Veg / Non-veg dot */}
                   <div
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "14px",
-                      height: "14px",
-                      border: isItemVeg
-                        ? "1.5px solid #38a169"
-                        : "1.5px solid #e53e3e",
-                      borderRadius: "3px",
-                      marginBottom: "6px",
-                    }}
+                    className={`mb-1.5 inline-flex h-[14px] w-[14px] items-center justify-center rounded-[3px] border-[1.5px] ${
+                      isItemVeg ? "border-[#38a169]" : "border-[#e53e3e]"
+                    }`}
                   >
                     <span
-                      style={{
-                        width: "6px",
-                        height: "6px",
-                        borderRadius: "50%",
-                        backgroundColor: isItemVeg ? "#38a169" : "#e53e3e",
-                      }}
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        isItemVeg ? "bg-[#38a169]" : "bg-[#e53e3e]"
+                      }`}
                     />
                   </div>
 
-                  <h3
-                    style={{
-                      margin: "0 0 6px",
-                      fontSize: "17px",
-                      color: "#2d3748",
-                    }}
-                  >
+                  <h3 className="mb-1.5 mt-0 text-[17px] text-[#2d3748]">
                     {info?.name}
                   </h3>
 
-                  <p
-                    style={{
-                      margin: "0 0 8px",
-                      fontSize: "15px",
-                      fontWeight: "700",
-                      color: "#1a202c",
-                    }}
-                  >
+                  <p className="mb-2 mt-0 text-[15px] font-bold text-[#1a202c]">
                     ₹{price}
                   </p>
 
                   {rating && (
-                    <div
-                      style={{
-                        fontSize: "12px",
-                        color: "#2f855a",
-                        fontWeight: "bold",
-                        marginBottom: "8px",
-                      }}
-                    >
+                    <div className="mb-2 text-xs font-bold text-[#2f855a]">
                       ★ {rating}
                     </div>
                   )}
 
                   {info?.description && (
-                    <p
-                      style={{
-                        margin: 0,
-                        fontSize: "13px",
-                        color: "#718096",
-                        lineHeight: "1.5",
-                        maxWidth: "520px",
-                      }}
-                    >
+                    <p className="m-0 max-w-[520px] text-[13px] leading-[1.5] text-[#718096]">
                       {info?.description}
                     </p>
                   )}
@@ -338,65 +192,28 @@ function RestaurantMenuPage() {
 
                 {/* Item Image and Add Button */}
                 <div
-                  style={{
-                    position: "relative",
-                    width: "120px",
-                    height: "120px",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    flexShrink: 0,
-                  }}
+                  className="relative flex h-[120px] w-[120px] shrink-0 flex-col items-center"
                 >
                   {info?.imageId ? (
                     <img
                       src={`${CDN_IMG_URL}${info.imageId}`}
                       alt={info?.name}
-                      style={{
-                        width: "120px",
-                        height: "96px",
-                        objectFit: "cover",
-                        borderRadius: "12px",
-                      }}
+                      className="h-24 w-[120px] rounded-xl object-cover"
                       onError={(e) => {
-                        e.target.style.display = "none";
+                        e.currentTarget.classList.add("hidden");
                       }}
                     />
                   ) : (
                     <div
-                      style={{
-                        width: "120px",
-                        height: "96px",
-                        backgroundColor: "#f7fafc",
-                        borderRadius: "12px",
-                        border: "1px dashed #cbd5e0",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "28px",
-                      }}
+                      className="flex h-24 w-[120px] items-center justify-center rounded-xl border border-dashed border-[#cbd5e0] bg-[#f7fafc] text-[28px]"
                     >
                       🍽️
                     </div>
                   )}
 
                   <button
-                    style={{
-                      position: "absolute",
-                      bottom: "0px",
-                      backgroundColor: "#ffffff",
-                      color: "#38a169",
-                      border: "1.5px solid #cbd5e0",
-                      padding: "6px 20px",
-                      borderRadius: "6px",
-                      fontSize: "13px",
-                      fontWeight: "700",
-                      cursor: "pointer",
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.5px",
-                    }}
-                    onClick={() => alert(`Added ${info?.name} to cart!`)}
+                    className="absolute bottom-0 cursor-pointer rounded-md border-[1.5px] border-[#cbd5e0] bg-white px-5 py-1.5 text-[13px] font-bold uppercase tracking-[0.5px] text-[#38a169] shadow-[0_2px_8px_rgba(0,0,0,0.1)]"
+                    onClick={() => dispatch(addItem(info))}
                   >
                     ADD
                   </button>

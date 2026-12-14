@@ -17,3 +17,12 @@
 - https - suppose you want to test the app in https instead of http it will serve in https too
 - tree shaking - it will remove unused files for you as well
 
+
+ #redux toolkit
+ - Install @reduxjs/toolkit and react-redux
+ - Build store 
+ - connect our store to our app
+ - slice (cartSlice)
+ - dispatch(action)
+ - selector
+
