@@ -26,3 +26,15 @@
  - dispatch(action)
  - selector
 
+ #setting up Testing in our app
+ - Install React Testing Library
+ - Installed jest
+ - Installed Babel dependencies
+ - Configure Babel
+ - Configure Parcel Config file to disable default babel transpilation
+ - Jest -npx create-jest
+ - install jsdom library
+ - Install  @babel/preset-react - to enable jsx work in test cases
+ - include  @babel/preset-react  - inside babel config
+ - install @testing-library
+
