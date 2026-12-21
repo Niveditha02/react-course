@@ -18,3 +18,16 @@ it("renders the header navigation", () => {
 
     expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
 });
+
+it("renders the header navigation", () => {
+    render(
+        <Provider store={appStore}>
+            <MemoryRouter>
+                <Header />
+            </MemoryRouter>
+        </Provider>
+    );
+
+    const cartLink = screen.getByRole("link", { name: /cart/i });
+    expect(cartLink).toBeInTheDocument();
+});
