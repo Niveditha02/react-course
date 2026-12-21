@@ -5,7 +5,7 @@ import "@testing-library/jest-dom";
 // describe is block where we can have multiple testcases inside it
 describe("contact us page test case", ()=>{
 
-test("should load contact us component", ()=>{
+it("should load contact us component", ()=>{
     render(<Contact/>);
     // screen is object from react testing library
     const heading = screen.getByRole("heading");
@@ -15,7 +15,7 @@ test("should load contact us component", ()=>{
 
 });
 
-test("should load button inside contact component", ()=>{
+it("should load button inside contact component", ()=>{
     render(<Contact/>);
     // screen is object from react testing library
     // const button = screen.getByRole("button");
@@ -26,7 +26,7 @@ test("should load button inside contact component", ()=>{
 
 });
 
-test("should load button inside contact component", ()=>{
+it("should load button inside contact component", ()=>{
     render(<Contact/>);
     // screen is object from react testing library
     // const button = screen.getByRole("button");
