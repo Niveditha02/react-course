@@ -36,5 +36,5 @@
  - install jsdom library
  - Install  @babel/preset-react - to enable jsx work in test cases
  - include  @babel/preset-react  - inside babel config
- - install @testing-library
+ - install npm i -D @testing-library/jest-dom
 
